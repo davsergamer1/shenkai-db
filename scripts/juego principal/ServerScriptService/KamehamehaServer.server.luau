@@ -177,6 +177,7 @@ local pendingXp, dirtyData = {}, {}
 local interruptCharge = function() end -- se define más abajo (corta la carga de un jugador)
 
 -- Aplica el daño, apunta quién lo hizo y, si un NPC cae, reparte su experiencia
+local SaibamanNPC = require(ServerScriptService:WaitForChild("SaibamanNPC"))
 local damageBy = setmetatable({}, {__mode = "k"}) -- [Humanoid] = {[jugador] = daño}
 local function dealDamage(attackerChar, hum, amount)
 	local before = hum.Health
@@ -190,6 +191,7 @@ local function dealDamage(attackerChar, hum, amount)
 	if plr and attackerChar ~= hum.Parent then
 		if not by then by = {} damageBy[hum] = by end
 		by[plr] = (by[plr] or 0) + dealt
+		SaibamanNPC.onDamage(hum, attackerChar)
 		pendingXp[plr] = (pendingXp[plr] or 0) + dealt * Skills.XP_PER_DAMAGE
 	end
 	local reward = hum.Parent and hum.Parent:GetAttribute("XpKill")

@@ -1,5 +1,7 @@
 # Animaciones (Blender)
 
+- **[Saibaman](Saibaman)** incluye el modelo editable, el GLB, seis animaciones y los identificadores de Roblox.
+
 - **golpes.blend**: combo de 5 golpes.
 - **vuelo.blend**: flotar, arrancar, volar rápido y frenar.
 - **salto.blend**: salto parado, corriendo, caída larga y aterrizaje.

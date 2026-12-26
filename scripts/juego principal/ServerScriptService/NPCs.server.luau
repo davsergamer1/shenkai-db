@@ -8,10 +8,8 @@ Algo contra qué pelear:
       Workspace.Entrenamiento. Aguantan mucho, recuperan vida si los dejas
       en paz, vuelven a su sitio si salen volando y reaparecen al morir.
 
-  ENEMIGOS (Insectoide)  aparecen en cada marca "SpawnEnemigo". Te persiguen
-      si te acercas, disparan ráfagas de ki y cada tanto cargan un
-      Kamehameha. Si les lanzas el tuyo mientras cargan, responden y se
-      produce un CHOQUE DE HACES.
+  SAIBAMAN  aparecen en cada marca "SpawnEnemigo". Son neutrales hasta que
+      un jugador les quita vida. Solo persiguen y golpean al último atacante.
 
   SOLDADOS ESPACIALES  aparecen en cada marca "SpawnSoldado" (la nave del desierto
       del este). Más rápidos, ráfagas de 5 y se teletransportan cuando los golpeas.
@@ -19,7 +17,7 @@ Algo contra qué pelear:
   NÚMEROS DE DAÑO  para todo lo que tenga Humanoid (NPC y jugadores).
 
 Mueve, borra o duplica las marcas en Studio para cambiar dónde aparecen.
-Las plantillas están en ServerStorage.Plantillas (EnemigoInsectoide, EnemigoCiborg, EnemigoGolem, EnemigoSamurai, EnemigoAndroide).
+Las plantillas están en ServerStorage.Plantillas (Saibaman, EnemigoCiborg, EnemigoGolem, EnemigoSamurai, EnemigoAndroide).
 ]]
 
 local Players             = game:GetService("Players")
@@ -71,7 +69,8 @@ local KI_BLAST       = 4    -- por bolita
 local KI_KAME        = 35
 
 -- Tipos de enemigo (el rival de la arena es el samurái)
-local INSECTOIDE = {name = "Insectoide", model = "EnemigoInsectoide", health = ENEMY_HEALTH, speed = ENEMY_SPEED, ki = Color3.fromRGB(120, 235, 120), burst = 3}
+local Saibaman = require(ServerScriptService:WaitForChild("SaibamanNPC"))
+local SAIBAMAN = {name = "Saibaman", model = "Saibaman", health = ENEMY_HEALTH, speed = ENEMY_SPEED, ki = Color3.fromRGB(120, 235, 120), xp = Skills.XP_KILL.saibaman}
 local CIBORG = {name = "Caballero cíborg", model = "EnemigoCiborg", health = 260, speed = 20, ki = Color3.fromRGB(90, 150, 255), burst = 5, blink = 6, xp = 240}
 local GOLEM = {name = "Gólem del páramo", model = "EnemigoGolem", health = 480, speed = 11, ki = Color3.fromRGB(255, 110, 50), burst = 4, xp = 300}
 local SAMURAI = {name = "Samurái errante", model = "EnemigoSamurai", health = ENEMY_HEALTH, speed = 17, ki = Color3.fromRGB(255, 80, 80), burst = 3} -- rival de la arena
@@ -151,6 +150,7 @@ local function build(templateName, name, health, pos, kind)
 	if not t then return nil end
 	local m = t:Clone()
 	m.Name = name
+	if kind == SAIBAMAN then Saibaman.prepare(m) end
 	for _, d in ipairs(m:GetDescendants()) do
 		if d:IsA("LuaSourceContainer") then d:Destroy() end -- el Animate de jugador no corre en un NPC
 	end
@@ -191,7 +191,10 @@ local function build(templateName, name, health, pos, kind)
 	hum.MaxHealth = health
 	hum.Health = health
 	m:SetAttribute("Ki", NPC_KI)
-	m:PivotTo(CFrame.lookAt(pos + Vector3.new(0, 4, 0), Vector3.new(0, pos.Y + 4, 0)))
+	local height = kind == SAIBAMAN and hum.HipHeight + root.Size.Y / 2 or 4
+	local start = pos + Vector3.yAxis * height
+	local forward = Vector3.new(-pos.X, 0, -pos.Z)
+	m:PivotTo(CFrame.lookAt(start, start + (forward.Magnitude > 0.01 and forward.Unit or -Vector3.zAxis)))
 	m.Parent = npcFolder
 	pcall(function() root:SetNetworkOwner(nil) end) -- el servidor manda: así el empuje de las explosiones funciona
 	m:SetAttribute("XpKill", (templateName == "EnemigoAndroide") and Skills.XP_KILL.muneco or kind and kind.xp or Skills.XP_KILL.saibaman) -- lo reparte KamehamehaServer al morir
@@ -288,12 +291,15 @@ local function playAnimations(hum)
 end
 
 local function spawnEnemy(pad, once, kind) -- once: rival de arena, no reaparece
-	kind = kind or INSECTOIDE
 	local home = pad.Position
 	local m, hum, root = build(kind.model, kind.name, kind.health, home, kind)
 	if not m then return end
 	hum.WalkSpeed = kind.speed
 	hum.AutoRotate = true
+	if kind == SAIBAMAN then
+		Saibaman.start(m, hum, root, home, LEASH_RANGE)
+		return m, hum
+	end
 	playAnimations(hum)
 
 	hum.Died:Once(function()
@@ -446,12 +452,49 @@ function Api.spawnEnemyAt(pos)
 end
 
 -- ═════ Arranque ═════
+
+-- Cada marca conserva un único ciclo, incluso si se agrega durante la partida.
+local sites = {}
+local function addSite(pad)
+	if not pad:IsA("BasePart") or pad.Name ~= "SpawnEnemigo" or sites[pad] then return end
+	local site = {}
+	sites[pad] = site
+	pad.Transparency = 1
+	local mark = pad:FindFirstChild("Marca")
+	if mark then
+		for _, d in mark:GetChildren() do
+			if d:IsA("Decal") then d.Transparency = 1 end
+		end
+	end
+	local function spawn()
+		if sites[pad] ~= site or pad.Parent ~= area then return end
+		local m, hum = spawnEnemy(pad, false, SAIBAMAN)
+		if not m then return end
+		site.model = m
+		hum.Died:Once(function()
+			local delayTime = tonumber(pad:GetAttribute("RespawnSeconds")) or ENEMY_RESPAWN
+			task.delay(0.65, function()
+				if m.Parent then m:Destroy() end
+			end)
+			task.delay(math.max(1, delayTime), spawn)
+		end)
+	end
+	task.defer(spawn)
+end
+area.ChildAdded:Connect(addSite)
+area.ChildRemoved:Connect(function(pad)
+	local site = sites[pad]
+	if not site then return end
+	sites[pad] = nil
+	if site.model then site.model:Destroy() end
+end)
+
 for _, pad in ipairs(area:GetChildren()) do
 	if pad:IsA("BasePart") then
 		if pad.Name == "SpawnMuneco" then
 			task.spawn(spawnDummy, pad)
 		elseif pad.Name == "SpawnEnemigo" then
-			task.spawn(spawnEnemy, pad)
+			addSite(pad)
 		elseif pad.Name == "SpawnSoldado" then
 			task.spawn(spawnEnemy, pad, false, CIBORG)
 		elseif pad.Name == "SpawnGolem" then

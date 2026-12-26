@@ -88,7 +88,7 @@ end
 
 -- ═════ Retrato ═════
 local function isBody(d)
-	return d:IsA("BasePart") and (d.Name == "SSJHairFX" or d.Name == "CabezaSaibaman" or d.Name == "Head" or d.Name:find("Torso") or d.Name:find("Arm") or d.Name:find("Hand")) ~= nil
+	return d:IsA("BasePart") and (d.Name == "SSJHairFX" or d.Name == "Saibaman" or d.Name == "CabezaSaibaman" or d.Name == "Head" or d.Name:find("Torso") or d.Name:find("Arm") or d.Name:find("Hand")) ~= nil
 end
 -- Lo que se ve de su aspecto, en un texto: si cambia, hay que rehacer el retrato
 local function signature(char)
@@ -133,7 +133,7 @@ local function rebuild(char)
 			if c then c.Parent = model end
 		end
 	end
-	local src = char:FindFirstChildOfClass("Humanoid")
+	local src = not char:GetAttribute("EsSaibaman") and char:FindFirstChildOfClass("Humanoid")
 	if src then -- sin Humanoid no se ve la ropa
 		local hum = Instance.new("Humanoid")
 		hum.RigType = src.RigType
@@ -145,6 +145,7 @@ local function rebuild(char)
 	model.Parent = portrait
 	portrait.LightDirection = head.CFrame:VectorToWorldSpace(Vector3.new(0.35, -0.5, 1)) -- la luz siempre le da en la cara
 	local k = math.clamp(head.Size.Y / 1.2, 0.7, 9)
+	if char:GetAttribute("EsSaibaman") then k = 1.2 end
 	if char:FindFirstChild("CabezaSaibaman") then k = k * 1.35 end -- cabeza de criatura: más grande, la cámara se aleja
 	-- primer plano casi de frente: la cara llena el recuadro (de lejos salía diminuta y borrosa)
 	portraitCam.CFrame = head.CFrame * CFrame.lookAt(Vector3.new(1.8, 0.75, -9) * k, Vector3.new(0, 0.5, 0) * k)
