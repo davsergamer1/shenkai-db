@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Line,Impact,76,&H00FFFFFF,&H00FFFFFF,&H00120D09,&H90000000,0,-1,0,0,100,100,2,0,1,2,1,2,64,64,13,1
+Style: Fine,Segoe UI,35,&H00FFFFFF,&H00FFFFFF,&H00120D09,&H90000000,-1,0,0,0,100,100,6,0,1,2,2,5,0,0,0,1
+Style: Title,Impact,211,&H0042D9FF,&H00FFFFFF,&H00120D09,&H80000000,0,-1,0,0,100,100,1,0,1,8,9,5,0,0,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.08,0:00:04.95,Line,,0,0,0,,{\fad(150,200)}¿HASTA DÓNDE LLEGA {\c&H42DAFF&}TU PODER?
+Dialogue: 0,0:00:05.00,0:00:09.50,Line,,0,0,0,,{\fad(150,200)}EXPLORA {\c&H42DAFF&}UN MUNDO ABIERTO
+Dialogue: 0,0:00:09.50,0:00:14.95,Line,,0,0,0,,{\fad(150,200)}DE LA CIUDAD {\c&H42DAFF&}AL DOJO
+Dialogue: 0,0:00:15.00,0:00:20.00,Line,,0,0,0,,{\fad(150,200)}ELIGE {\c&H42DAFF&}TU RAZA
+Dialogue: 0,0:00:20.00,0:00:25.00,Line,,0,0,0,,{\fad(150,200)}SURCA {\c&H42DAFF&}LOS CIELOS
+Dialogue: 0,0:00:25.00,0:00:29.00,Line,,0,0,0,,{\fad(150,200)}ENCADENA {\c&H42DAFF&}TUS GOLPES
+Dialogue: 0,0:00:29.00,0:00:32.00,Line,,0,0,0,,{\fad(150,200)}CONCENTRA {\c&H42DAFF&}TU KI
+Dialogue: 0,0:00:32.00,0:00:35.00,Line,,0,0,0,,{\fad(150,200)}{\c&H42DAFF&}¡KAMEHAMEHA!
+Dialogue: 0,0:00:35.00,0:00:40.00,Line,,0,0,0,,{\fad(150,200)}REÚNE {\c&H42DAFF&}LAS SIETE ESFERAS
+Dialogue: 0,0:00:40.00,0:00:46.00,Line,,0,0,0,,{\fad(150,200)}INVOCA {\c&H42DAFF&}AL DRAGÓN
+Dialogue: 0,0:00:46.00,0:00:50.00,Line,,0,0,0,,{\fad(150,200)}ENFRÉNTATE {\c&H42DAFF&}AL OZARU
+Dialogue: 0,0:00:50.00,0:00:53.50,Line,,0,0,0,,{\fad(150,200)}RESISTE {\c&H42DAFF&}SU ATAQUE
+Dialogue: 0,0:00:53.50,0:00:57.00,Line,,0,0,0,,{\fad(150,200)}GANA EL {\c&H42DAFF&}CHOQUE DE PODER
+Dialogue: 0,0:00:57.00,0:01:01.00,Line,,0,0,0,,{\fad(150,200)}ROMPE {\c&H42DAFF&}TUS LÍMITES
+Dialogue: 0,0:01:01.00,0:01:06.90,Line,,0,0,0,,{\fad(150,200)}TRANSFÓRMATE EN {\c&H42DAFF&}SUPER SAIYAJIN
+Dialogue: 0,0:01:07.00,0:01:10.00,Line,,0,0,0,,{\fad(150,200)}LLEVA TU PODER {\c&H42DAFF&}MÁS ALLÁ
+Dialogue: 0,0:01:10.00,0:01:15.00,Line,,0,0,0,,{\fad(150,200)}REÚNE LA ENERGÍA {\c&H42DAFF&}DE TODOS
+Dialogue: 0,0:01:15.00,0:01:21.00,Line,,0,0,0,,{\fad(150,200)}{\c&H42DAFF&}¡GENKI DAMA!
+Dialogue: 0,0:01:21.20,0:01:26.80,Fine,,0,0,0,,{\fad(150,200)}{\pos(960,132)\fs42}EN DESARROLLO   /   ROBLOX
+Dialogue: 0,0:01:21.20,0:01:26.80,Fine,,0,0,0,,{\fad(150,200)}{\pos(960,946)\c&H42DAFF&\fs46}SIGUE A R&C STUDIOS EN ROBLOX

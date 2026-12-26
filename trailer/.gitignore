@@ -1,0 +1,21 @@
+# Archivos de trabajo locales y versiones descartadas
+/tomas/
+/*.dat
+/*.txt
+!/escenas.txt
+/*.png
+/*.jpg
+!/revision_final.jpg
+/mix.wav
+/musica.wav
+/original.wav
+/score.wav
+/ShenKai_Studio.mp4
+/check.py
+/estudio.py
+/montaje.py
+/verificar.py
+/rotulos.ass
+/textos.ass
+/tomas.tsv
+/__pycache__/
